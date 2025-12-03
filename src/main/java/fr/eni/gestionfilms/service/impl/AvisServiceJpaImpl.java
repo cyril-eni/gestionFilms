@@ -35,17 +35,18 @@ public class AvisServiceJpaImpl implements AvisService {
     }
 
     @Override
-    public Avis addAvis(Long idFilm, Avis avis) {
+    public Avis saveAvis(Long idFilm, Avis avis) {
         avis.setDateAvis(LocalDate.now());
         Film film = filmRepository.findById(idFilm).orElseThrow();
-        film.getAvis().add(avis);
-        filmRepository.save(film);
-        return avis;
-    }
-
-    @Override
-    public void saveAvis( Avis avis) {
+        avis.setFilm(film);
         avisRepository.save(avis);
+        /**
+         * On aurait aussi pu écrire :
+         * Film film = filmRepository.findById(idFilm).orElseThrow();
+         * film.getAvis().add(avis);
+         * filmRepository.save(film);
+         */
+        return avis;
     }
 
     @Override

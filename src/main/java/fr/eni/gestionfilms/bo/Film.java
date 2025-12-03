@@ -22,10 +22,11 @@ public class Film {
     String genre;
     Integer duree;
     LocalDate dateSortie;
+    // je veux avoir un varchar(500) en base pour le synopsis (par défaut SQL Server met 255)
     @Column(length=500)
     String synopsis;
 
     @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "film_id")
+    @JoinColumn(name = "film_id") // Je met un JoinColumn pour éviter que JPA me crée une table de jointure
     List<Avis> avis = new ArrayList<>();
 }

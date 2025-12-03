@@ -22,7 +22,6 @@ import java.util.List;
 @Service
 public class FilmServiceJpaImpl implements FilmService {
     private FilmRepository filmRepository;
-    private AvisRepository avisRepository;
 
     @Override
     public List<Film> listFilms() {
@@ -31,7 +30,8 @@ public class FilmServiceJpaImpl implements FilmService {
 
     @Override
     public List<Film> searchFilms(String search) {
-        return filmRepository.findByTitreContainsIgnoreCase(search);
+        //return filmRepository.findByTitreContainsIgnoreCase(search);
+        return filmRepository.search(search);
     }
 
     @Override

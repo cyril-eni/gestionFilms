@@ -6,6 +6,7 @@ import fr.eni.gestionfilms.service.AvisService;
 import fr.eni.gestionfilms.service.FilmService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -46,8 +47,8 @@ public class AvisRestController {
      */
     @PostMapping
     @Operation(summary = "ajouter un avis")
-    public Avis postAvis(@PathVariable Long filmId, @RequestBody Avis avis){
-        return avisService.addAvis(filmId, avis);
+    public Avis postAvis(@PathVariable Long filmId, @Valid  @RequestBody Avis avis){
+        return avisService.saveAvis(filmId, avis);
     }
 
     /**
@@ -65,8 +66,8 @@ public class AvisRestController {
      */
     @PutMapping("/{id}")
     @Operation(summary = "modifier un avis")
-    public void postFilm(@PathVariable Long id, @RequestBody Avis avis){
+    public void postFilm(@PathVariable Long filmId, @PathVariable Long id, @RequestBody Avis avis){
         avis.setId(id);
-        avisService.saveAvis(avis);
+        avisService.saveAvis(filmId,avis);
     }
 }
