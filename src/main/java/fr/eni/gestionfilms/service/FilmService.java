@@ -1,6 +1,8 @@
 package fr.eni.gestionfilms.service;
 
+import fr.eni.gestionfilms.bo.Avis;
 import fr.eni.gestionfilms.bo.Film;
+import jakarta.validation.Valid;
 
 import java.util.List;
 

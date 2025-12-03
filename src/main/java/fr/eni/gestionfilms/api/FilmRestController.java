@@ -17,7 +17,7 @@ import java.util.List;
 @Tag(name = "Films")
 @RestController
 @CrossOrigin
-@RequestMapping("/film")
+@RequestMapping("/films")
 public class FilmRestController {
     @Autowired
     FilmService filmService;
@@ -27,7 +27,7 @@ public class FilmRestController {
      * Si je veux ajouter un paramètre optionnel , ne pas oublier de mettre @RequestParam(required = false)     *
      */
     @GetMapping
-    @Operation(summary = "lister ou chercher parmis les tâches")
+    @Operation(summary = "lister ou chercher parmis les films")
     public List<Film> getFilms(@RequestParam(required = false) String search){
         if (search == null || search.isBlank()){
             return filmService.listFilms();
@@ -43,7 +43,7 @@ public class FilmRestController {
      * Si besoin de récupérer un fichier (envoyer avec un input type="file") : @RequestParam("file") MultipartFile file (cf : https://spring.io/guides/gs/uploading-files)
      */
     @PostMapping
-    @Operation(summary = "créer une tâche")
+    @Operation(summary = "créer un film")
     public Film postFilm(@RequestBody Film film){
         return filmService.addFilm(film);
     }
@@ -53,7 +53,7 @@ public class FilmRestController {
      * Ne pas oublier d'ajouter dans l'url de mappin comment retrouver cette variable : ici "/{id}"
      */
     @DeleteMapping("/{id}")
-    @Operation(summary = "supprimer une tâche")
+    @Operation(summary = "supprimer un film")
     public void deleteFilm(@PathVariable Long id){
         filmService.deleteFilm(id);
     }
@@ -62,7 +62,7 @@ public class FilmRestController {
      * On peut combiner PathVariable et RequestBody
      */
     @PutMapping("/{id}")
-    @Operation(summary = "modifier une tâche")
+    @Operation(summary = "modifier un film")
     public void postFilm(@PathVariable Long id, @RequestBody Film film){
         film.setId(id);
         filmService.saveFilm(film);
