@@ -31,7 +31,7 @@ public class SecurityConfiguration {
                 // 2 autorisation des requêtes OPTIONS sur toutes les routes + page de login
                 .requestMatchers(HttpMethod.OPTIONS,"/**").permitAll()
                 .requestMatchers("/login").permitAll()
-                // il faut être authentifié pour tous les POST/PUT/DELETE
+                // il faut être authentifié pour tous les POST/PUT/DELETE (sauf le POST login car la condition est placée au dessus)
                 .requestMatchers(HttpMethod.POST).authenticated()
                 .requestMatchers(HttpMethod.PUT).authenticated()
                 .requestMatchers(HttpMethod.DELETE).authenticated()

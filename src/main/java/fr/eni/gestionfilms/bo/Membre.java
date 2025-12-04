@@ -1,5 +1,6 @@
 package fr.eni.gestionfilms.bo;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,6 +21,7 @@ public class Membre {
     private String nom;
     private String prenom;
     private String username;
+    @JsonIgnore // je ne veux pas que le mot de passe s'affiche dans le JSON
     private String password;
     private boolean admin;
 

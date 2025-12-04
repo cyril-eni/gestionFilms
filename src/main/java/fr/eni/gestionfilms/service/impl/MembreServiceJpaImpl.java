@@ -31,6 +31,7 @@ public class MembreServiceJpaImpl implements MembreService {
 
     @Override
     public Membre saveMembre(Membre membre) {
+        // Important : ne pas oublier d'encoder le mot de passe des membres qu'on gère
         membre.setPassword(passwordEncoder.encode(membre.getPassword()));
         membreRepository.save(membre);
         return membre;

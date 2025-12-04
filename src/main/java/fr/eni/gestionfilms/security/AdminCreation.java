@@ -11,6 +11,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.logging.Logger;
 
+/**
+ * Composant qui sert à lancer un script pour créer le prmeier utilisateur "admin" de ma base de données
+ */
 @Component
 public class AdminCreation implements CommandLineRunner {
     @Value("${security.admin.username}")
@@ -24,6 +27,7 @@ public class AdminCreation implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+        // si jamais pas de membre en base de donnée, on ajoute un utilisateur admin (afin de pouvoir créer d'autres utilisateurs via l'API)
         if (membreService.listMembre().isEmpty()){
             Membre admin = new Membre(username, password);
             membreService.saveMembre(admin);

@@ -1,6 +1,7 @@
 package fr.eni.gestionfilms.api;
 
 import fr.eni.gestionfilms.bo.Membre;
+import fr.eni.gestionfilms.dto.MembreDto;
 import fr.eni.gestionfilms.service.MembreService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -40,7 +41,8 @@ public class MembreRestController {
      */
     @PostMapping
     @Operation(summary = "ajouter un membre")
-    public Membre postMembre(@Valid  @RequestBody Membre membre){
+    public Membre postMembre(@Valid  @RequestBody MembreDto membreDto){
+        Membre  membre = membreDto.getMembre();
         return membreService.saveMembre(membre);
     }
 

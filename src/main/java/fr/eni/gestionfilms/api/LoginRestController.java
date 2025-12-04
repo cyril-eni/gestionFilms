@@ -1,7 +1,7 @@
 package fr.eni.gestionfilms.api;
 
 
-import fr.eni.gestionfilms.bo.Membre;
+import fr.eni.gestionfilms.dto.MembreDto;
 import fr.eni.gestionfilms.security.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,10 +19,10 @@ public class LoginRestController {
     @Autowired
     AuthenticationConfiguration authenticationConfiguration; // ref vers la classe d'authentification de   Spring
     @PostMapping
-    public String login(@RequestBody Membre membre) throws Exception {
+    public String login(@RequestBody MembreDto connexion) throws Exception {
         // 1 - On vérifie que l'authentification est bonne en utilisant l'authentication Manager de Spring
         // cet authentication Manager va appeler notre service MyUsserDetailsService
-        Authentication authenticationToken = new UsernamePasswordAuthenticationToken(membre.getUsername(), membre.getPassword());
+        Authentication authenticationToken = new UsernamePasswordAuthenticationToken(connexion.getUsername(), connexion.getPassword());
         Authentication authentication = authenticationConfiguration.getAuthenticationManager().authenticate(authenticationToken);
         // 2 - Si c'est bon, on met à jour le SecurityContext et on crée un token JWT pour les prochains appels
         SecurityContextHolder.getContext().setAuthentication(authentication);
