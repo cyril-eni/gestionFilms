@@ -29,4 +29,7 @@ public class Avis {
     @ManyToOne
     @JsonIgnore // pour éviter le JSON infini lors de l'affichage d'un Avis
     Film film;
+
+    @ManyToOne
+    Membre membre;
 }

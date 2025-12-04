@@ -2,12 +2,14 @@ package fr.eni.gestionfilms.api;
 
 import fr.eni.gestionfilms.bo.Avis;
 import fr.eni.gestionfilms.bo.Film;
+import fr.eni.gestionfilms.security.UtilisateurSpringSecurity;
 import fr.eni.gestionfilms.service.AvisService;
 import fr.eni.gestionfilms.service.FilmService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -47,7 +49,12 @@ public class AvisRestController {
      */
     @PostMapping
     @Operation(summary = "ajouter un avis")
-    public Avis postAvis(@PathVariable Long filmId, @Valid  @RequestBody Avis avis){
+    public Avis postAvis(@PathVariable Long filmId, @Valid  @RequestBody Avis avis, Authentication authentication){
+        UtilisateurSpringSecurity utilisateurConnecte = (UtilisateurSpringSecurity) authentication.getPrincipal();
+        // on ajoute le membre connecte à l'avis
+        if (utilisateurConnecte != null) {
+            avis.setMembre(utilisateurConnecte.getMembre());
+        }
         return avisService.saveAvis(filmId, avis);
     }
 

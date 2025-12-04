@@ -5,10 +5,12 @@ import fr.eni.gestionfilms.bo.Avis;
 import fr.eni.gestionfilms.bo.Film;
 import fr.eni.gestionfilms.repository.AvisRepository;
 import fr.eni.gestionfilms.repository.FilmRepository;
+import fr.eni.gestionfilms.security.UtilisateurSpringSecurity;
 import fr.eni.gestionfilms.service.AvisService;
 import fr.eni.gestionfilms.service.FilmService;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Profile;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
